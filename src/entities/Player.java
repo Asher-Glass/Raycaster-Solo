@@ -81,7 +81,7 @@ public class Player {
     public static Ray[] rays = new Ray[Constants.RAY_AMOUNT];
 
     public static Vector2D position;
-    public static double direction = 180;
+    public static double direction = (int) (Math.random() * 361);
 
     public static void update() {
         move();
