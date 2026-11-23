@@ -34,6 +34,7 @@ public class Main {
 
         // Instantiate player's rays
         for (int i = 0; i < Player.rays.length; i++) Player.rays[i] = new Player.Ray();
+        Player.raysNull = false;
     }
 
     // Method to generate map

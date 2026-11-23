@@ -9,7 +9,7 @@ public class Constants {
     public static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height; // Height of window
 
     // Map/Tile Constants
-    public static final int TILE_SIZE = 32; // Measurement of one tile
+    public static final int TILE_SIZE = 64; // Measurement of one tile
 
     public static final char WALL_ID = '1'; // ID for walls
     public static final int WALL_HEIGHT = 70_000; // Height of a wall (allows for taller or shorter tiles later)
@@ -33,11 +33,11 @@ public class Constants {
     public static final int PLAYER_SPEED = 3;// How fast entities move (might separate player to entity)
     public static final int PLAYER_TURN_SPEED = 2; // How fast the player turns
 
-    public static final int TORCH_FACTOR = 1_500; // How fast the tiles fade around the player
+    public static final int TORCH_FACTOR = 2_250; // How fast the tiles fade around the player
 
     // RayCasting-Specific Constants
     public static final int RES = 4; // Sort of inverse resolution
-    public static final int FOV = 90; // The range of how far spread to shoot the rays (higher -> zoomed out)
+    public static final int FOV = 120; // The range of how far spread to shoot the rays (higher -> zoomed out)
 
     public static final int RAY_SPEED = 3; // How fast the ray moves (faster makes it skip corners)
     public static final int RAY_BACK_SPEED = 1; // How fast ray moves to edge of wall for more precise casting

@@ -79,6 +79,7 @@ public class Player {
     }
 
     public static Ray[] rays = new Ray[Constants.RAY_AMOUNT];
+    public static boolean raysNull = true;
 
     public static Vector2D position;
     public static double direction = (int) (Math.random() * 361);
@@ -89,6 +90,8 @@ public class Player {
     }
 
     public static void paint() {
+        if (raysNull) return;
+
         Graphics2D g = Main.window.image.createGraphics();
 
         // Render pseudo-3D world
