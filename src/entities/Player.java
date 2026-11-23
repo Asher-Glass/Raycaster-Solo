@@ -11,7 +11,7 @@ public class Player {
         private static double offset;
 
         public final double offsetFinal;
-        public int tile;
+        public char tile;
         public Vector2D position;
         public double direction;
         public boolean launched;
@@ -56,7 +56,7 @@ public class Player {
 
             int row = (int) (position.y() / Constants.TILE_SIZE);
             int col = (int) (position.x() / Constants.TILE_SIZE);
-            int tile = MapLoader.binMap[row][col];
+            char tile = MapLoader.binMap[row][col];
 
             if (tile == Constants.WALL_ID) {
                 do {

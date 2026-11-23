@@ -10,9 +10,9 @@ import static main.Main.walls;
 public class MapLoader {
 
     // Save the whole binary map for easier and faster raycasting
-    public static int[][] binMap;
+    public static char[][] binMap;
 
-    public static int[][] loadMap(String path) {
+    public static char[][] loadMap(String path) {
         ArrayList<String> lines = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(path))) {
@@ -24,14 +24,16 @@ public class MapLoader {
             e.printStackTrace();
         }
 
-        int[][] map = new int[lines.size()][lines.getFirst().split(" ").length];
+        char[][] map = new char[lines.size()][lines.getFirst().split(" ").length];
         binMap = map;
 
         for (int y = 0; y < lines.size(); y++) {
 
-            String[] row = lines.get(y).split(" ");
-            for (int x = 0; x < row.length; x++) {
-                map[y][x] = Integer.parseInt(row[x]);
+            String[] rowArr = lines.get(y).split(" ");
+            StringBuilder row = new StringBuilder();
+            for (String str : rowArr) row.append(str);
+            for (int x = 0; x < row.toString().length(); x++) {
+                map[y][x] = row.toString().charAt(x);
 
                 if (map[y][x] == Constants.WALL_ID)
                     walls.add(new Rectangle(
