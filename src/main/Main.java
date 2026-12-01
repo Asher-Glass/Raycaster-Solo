@@ -12,7 +12,6 @@ public class Main {
     public static Window window; // Will make the screen
 
     public static char[][] worldMap; // Will be a matrix array of the map
-    public static ArrayList<Rectangle> walls = new ArrayList<>(); // Will be a list of the coords of walls
 
     public static boolean renderHUD = false; // Whether to render the hud
     public static int minimapDivider;

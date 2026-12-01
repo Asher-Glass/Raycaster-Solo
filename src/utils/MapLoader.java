@@ -4,8 +4,6 @@ import java.awt.*;
 import java.io.*;
 import java.util.*;
 
-import static main.Main.walls;
-
 // Whole class made to load maps from .txt files
 public class MapLoader {
 
@@ -34,13 +32,6 @@ public class MapLoader {
             for (String str : rowArr) row.append(str);
             for (int x = 0; x < row.toString().length(); x++) {
                 map[y][x] = row.toString().charAt(x);
-
-                if (map[y][x] == Constants.WALL_ID)
-                    walls.add(new Rectangle(
-                            x * Constants.TILE_SIZE,
-                            y * Constants.TILE_SIZE,
-                            Constants.TILE_SIZE,
-                            Constants.TILE_SIZE));
             }
         }
 
