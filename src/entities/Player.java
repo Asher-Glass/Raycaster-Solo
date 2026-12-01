@@ -92,8 +92,6 @@ public class Player {
     public static void paint() {
         if (raysNull) return;
 
-        Graphics2D g = Main.window.image.createGraphics();
-
         // Render pseudo-3D world
         for (int i = 0; i < rays.length; i++) {
 
@@ -104,20 +102,22 @@ public class Player {
                     (float) (Constants.TORCH_FACTOR / ray.distance) / 255
             );
 
-            if (ray.tile == Constants.WALL_ID) {
-                Color grey = Color.getHSBColor(Constants.WALL_COLOUR_HSB[0], Constants.WALL_COLOUR_HSB[1], brightness);
-                g.setColor(grey);
-            }
+            int grey = Color.getHSBColor(
+                    Constants.WALL_COLOUR_HSB[0],
+                    Constants.WALL_COLOUR_HSB[1],
+                    brightness
+            ).getRGB();
 
-            g.fillRect(
-                    Constants.SCREEN_WIDTH - (i * Constants.RES),
-                    (int) (Constants.SCREEN_HEIGHT - ray.height) / 2,
-                    Constants.RES,
-                    (int) ray.height
-            );
+            int left = Constants.SCREEN_WIDTH - (i + 1) * Constants.RES;
+            int xStart = Math.max(0, left);
+            int xEnd = Math.min(Constants.SCREEN_WIDTH, left + Constants.RES);
+            int yStart = Math.max(0, (int) (Constants.SCREEN_HEIGHT - ray.height) / 2);
+            int yEnd = Math.min(Constants.SCREEN_HEIGHT, (int) (yStart + ray.height));
+
+            for (int x = xStart; x < xEnd; x++)
+                for (int y = yStart; y < yEnd; y++)
+                    Main.window.pixels[Main.window.index(x, y)] = grey;
         }
-
-        g.dispose();
     }
 
     public static void move() {

@@ -11,7 +11,13 @@ import java.awt.image.*;
 public class Window extends JPanel {
 
     public int displayFPS; // Count how many frames passed
-    public BufferedImage image;
+
+    public BufferedImage image; // Stores how the screen looks, then gets painted
+    public int[] pixels; // Stores every pixel in the screen
+
+    public int index(int x, int y) {
+        return x + (y * Constants.SCREEN_WIDTH);
+    }
 
     public Window() {
         image = new BufferedImage(
@@ -19,6 +25,8 @@ public class Window extends JPanel {
                 Constants.SCREEN_HEIGHT,
                 BufferedImage.TYPE_INT_ARGB
         );
+
+        pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
 
         JFrame frame = new JFrame(Constants.TITLE); // Make screen
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Stop program when window closes

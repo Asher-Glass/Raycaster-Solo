@@ -4,7 +4,7 @@ import entities.*;
 import utils.*;
 
 import java.awt.*;
-import java.util.ArrayList;
+import java.util.*;
 
 // Launcher, basically
 public class Main {
@@ -25,7 +25,7 @@ public class Main {
 
         // Start up the desktop window
         window = new Window();
-        genMap(); // Load the map
+        genMap(Constants.MAP_PATH); // Load the map
 
         // Initiate player into middle of map
         Player.position = new Vector2D(
@@ -38,8 +38,8 @@ public class Main {
     }
 
     // Method to generate map
-    public static void genMap() {
-        worldMap = MapLoader.loadMap("src/utils/map.txt");
+    public static void genMap(String path) {
+        worldMap = MapLoader.loadMap(path);
         minimapDivider = (Math.max(
                 worldMap.length,
                 worldMap[0].length) * Constants.TILE_SIZE) / Constants.MINIMAP_DESIRED_PIXELS_SIZE;
@@ -57,10 +57,9 @@ public class Main {
     // Paint screen (will probably be replaced with BufferedImage later)
     public static void paint() {
 
-        Graphics2D g = window.image.createGraphics();
+        Arrays.fill(window.pixels, Constants.COLOUR_BG);
 
-        g.setColor(new Color(Constants.COLOUR_BG));
-        g.fillRect(0, 0, Constants.SCREEN_WIDTH, Constants.SCREEN_HEIGHT);
+        Graphics2D g = window.image.createGraphics();
 
         Player.paint();
 
@@ -95,9 +94,8 @@ public class Main {
 
             // FPS counter
             g.setColor(new Color(Constants.COLOUR_FPS));
-            Font font = new Font("Arial", Font.BOLD, 60);
-            g.setFont(font);
-            FontMetrics metrics = g.getFontMetrics(font);
+            g.setFont(Constants.FPS_FONT);
+            FontMetrics metrics = g.getFontMetrics(Constants.FPS_FONT);
             String fps = String.valueOf(window.displayFPS);
 
             int x = Constants.SCREEN_WIDTH - metrics.stringWidth(fps);
